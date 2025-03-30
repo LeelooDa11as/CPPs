@@ -40,6 +40,7 @@ int main() {
     // Unequip and re-equip materias
     std::cout << "Unequipping and re-equipping materias..." << std::endl;
     player->unequip(1);
+    delete tmp;
     tmp = src->createMateria("ice");
     player->equip(tmp); // Re-equip a new ice materia
 
@@ -65,9 +66,12 @@ int main() {
 
     // Try using a slot with no materia
     player->unequip(0);
+    delete tmp;
     player->use(0, *target);  // Should not do anything (empty slot)
 
-    
+    delete src;
+    delete player;
+
     // Test 4: Test when inventory is full
     std::cout << "=== Test 4 ===" << std::endl;
     src = new MateriaSource();
@@ -91,6 +95,10 @@ int main() {
     tmp = src->createMateria("ice");
     player->equip(tmp); // Should print "No more space in inventory"
 
+    delete src;
+    delete player;
+    delete tmp; // this materia was not stored, so we must delete it in the main
+
     // Test 5: Test using materia after unequipping
     std::cout << "=== Test 5 ===" << std::endl;
     src = new MateriaSource();
@@ -108,9 +116,10 @@ int main() {
     player->use(0, *target2);  // Using ice
     player->use(1, *target2);  // Using cure
 
-    player->unequip(0);  // Unequip ice
-    player->use(0, *target2);  // Should not do anything (ice unequipped)
-    player->use(1, *target2);  // Should still work (cure is equipped)
+    player->unequip(1);  // Unequip ice
+    delete tmp;
+    player->use(0, *target2);  // Should work (ice is equipped)
+    player->use(1, *target2);  // Should do nothing (cure is unequipped)
 
     delete target2;
     delete player;

@@ -98,6 +98,7 @@ void Character::equip(AMateria* materia) {
 			return;
 		}
 	}
+	std::cout << "Inventory full. AMateria not saved" << std::endl;
 }
 
 void Character::unequip(int idx) {

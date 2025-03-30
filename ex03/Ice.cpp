@@ -37,8 +37,7 @@ Ice::~Ice( void ) {
 }
 
 AMateria* Ice::clone( void ) const {
-	Ice* newIce = new Ice( *this );
-	return (newIce);
+	return new Ice( *this );
 }
 
 void	Ice::use(ICharacter& target) {
