@@ -165,7 +165,7 @@ void	ScalarConverter::convert_from_float(const std::string &input) {
 	double	d_num = strtod(input.c_str(), NULL);
 	float	f_num = static_cast<float>(d_num);
 	
-	if (isinf(f_num)) {
+	if (std::isinf(f_num)) {
 		std::cout << "char: impossible" << std::endl;
 		std::cout << "int: impossible" << std::endl;
 		std::cout << "float: " << f_num << std::endl;
@@ -173,13 +173,13 @@ void	ScalarConverter::convert_from_float(const std::string &input) {
 		return; 
 	}
 	
-	if (f_num < 0 || f_num >127 || isnan(f_num))
+	if (f_num < 0 || f_num >127 || std::isnan(f_num))
 		std::cout << "char: impossible" << std::endl;
 	else if (isprint(static_cast<char>(f_num)) == 0)
 		std::cout << "char: Non displayable" << std::endl;
 	else
 		std::cout << "char: '" << static_cast<char>(f_num) << "'" << std::endl;
-	if (f_num > INT_MAX || f_num < INT_MIN || isnan(f_num))
+	if (f_num > static_cast<float> (INT_MAX) || f_num < static_cast<float>(INT_MIN) || std::isnan(f_num))
 		std::cout << "int: impossible" << std::endl;
 	else
 		std::cout << "int: " << static_cast<int>(f_num) << std::endl;
@@ -208,7 +208,7 @@ void	ScalarConverter::convert_from_double(const std::string &input){
 
     double d_num = strtod(input.c_str(), NULL);
 
-    if (isinf(d_num)) {
+    if (std::isinf(d_num)) {
         std::cout << "char: impossible" << std::endl;
         std::cout << "int: impossible" << std::endl;
         std::cout << "float: " << static_cast<float>(d_num) << std::endl;
@@ -216,14 +216,14 @@ void	ScalarConverter::convert_from_double(const std::string &input){
         return;
     }
 
-    if (d_num < 0 || d_num > 127 || isnan(d_num))
+    if (d_num < 0 || d_num > 127 || std::isnan(d_num))
         std::cout << "char: impossible" << std::endl;
     else if (isprint(static_cast<char>(d_num)) == 0)
         std::cout << "char: Non displayable" << std::endl;
     else
         std::cout << "char: '" << static_cast<char>(d_num) << "'" << std::endl;
 
-    if ( d_num < INT_MIN || d_num > INT_MAX || isnan(d_num))
+    if ( d_num < INT_MIN || d_num > INT_MAX || std::isnan(d_num))
         std::cout << "int: impossible" << std::endl;
     else
         std::cout << "int: " << static_cast<int>(d_num) << std::endl;

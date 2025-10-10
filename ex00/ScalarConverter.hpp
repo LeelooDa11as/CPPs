@@ -3,9 +3,11 @@
 #include <iostream>
 #include <string>
 #include <cctype>
-#include <limits>
+#include <climits>
+#include <cmath>
 #include <cstdlib>
 #include <iomanip>
+#include <cerrno>
 
 class ScalarConverter {
 	private:
